@@ -1,0 +1,18 @@
+import os
+import telebot
+
+TOKEN = os.getenv("BOT_TOKEN")
+
+bot = telebot.TeleBot(TOKEN)
+
+@bot.message_handler(commands=["start"])
+def start(message):
+    bot.reply_to(
+        message,
+        "⚽ Assalomu alaykum!\n\n"
+        "Futbol Pulse botiga xush kelibsiz! 🔥"
+    )
+
+print("Futbol Pulse bot ishga tushdi...")
+
+bot.infinity_polling()
